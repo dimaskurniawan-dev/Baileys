@@ -69,6 +69,7 @@ import {
 } from '../WABinary'
 import { USyncQuery, USyncUser } from '../WAUSync'
 import { makeNewsletterSocket } from './newsletter'
+import { createCustomHelpers } from '../Custom/addons'
 
 export const makeMessagesSocket = (config: SocketConfig) => {
 	const {
@@ -1196,6 +1197,14 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 			return 'livelocation'
 		} else if (message.stickerMessage) {
 			return 'sticker'
+		} else if ((message as any).instantImageMessage) {
+			return 'image'
+		} else if ((message as any).instantVideoMessage) {
+			return 'video'
+		} else if (message.associatedChildMessage?.message) {
+			return getMediaType(message.associatedChildMessage.message)
+		} else if ((message as any).audioStickerMessage?.message) {
+			return getMediaType((message as any).audioStickerMessage.message)
 		} else if (message.listMessage) {
 			return 'list'
 		} else if (message.listResponseMessage) {
@@ -1260,6 +1269,11 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 
 	return {
 		...sock,
+		...createCustomHelpers({
+			getMeId: () => authState.creds.me!.id,
+			waUploadToServer,
+			relayMessage
+		}),
 		userDevicesCache,
 		devicesMutex,
 		issuePrivacyTokens,
