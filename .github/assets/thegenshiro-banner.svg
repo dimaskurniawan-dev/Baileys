@@ -13,7 +13,7 @@
     </linearGradient>
     <clipPath id="word"><text x="500" y="158" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">TheGenshiro</text></clipPath>
     <clipPath id="frame"><rect x="1" y="1" width="998" height="308" rx="18"/></clipPath>
-    <clipPath id="typing"><rect x="0" y="0" width="0" height="28"><animate attributeName="width" values="0;288;288;0;0" keyTimes="0;.32;.79;.94;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="typing"><rect x="0" y="0" width="288" height="28"><animate attributeName="width" values="0;288;288;0;0" keyTimes="0;.32;.79;.94;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".027"/></pattern>
   </defs>
   <g clip-path="url(#frame)">
@@ -32,7 +32,7 @@
     </g>
     <path d="M450 180H550" stroke="#a1a1aa" stroke-opacity=".55"/>
     <g transform="translate(356 200)">
-      <text x="0" y="18" font-family="monospace" font-size="14" letter-spacing="1" fill="#d4d4d8" clip-path="url(#typing)">B A I L E Y S  /  F O R K</text>
+      <text x="0" y="18" font-family="monospace" font-size="14" letter-spacing="1" textLength="288" lengthAdjust="spacing" fill="#d4d4d8" clip-path="url(#typing)">B A I L E Y S  /  F O R K</text>
     </g>
     <text x="500" y="258" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="3" fill="#898d94">TYPESCRIPT  •  OPEN SOURCE</text>
   </g>
