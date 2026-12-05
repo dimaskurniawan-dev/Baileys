@@ -1,40 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
-  <title id="title">TheGenshiro</title>
-  <desc id="desc">A charcoal banner with a moving silver highlight and a subtle typing animation.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#202328"/><stop offset=".55" stop-color="#111316"/><stop offset="1" stop-color="#191c20"/>
-    </linearGradient>
-    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#f4f4f5"/><stop offset=".55" stop-color="#d4d4d8"/><stop offset="1" stop-color="#8e9197"/>
-    </linearGradient>
-    <linearGradient id="shine">
-      <stop stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="word"><text x="500" y="158" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">TheGenshiro</text></clipPath>
-    <clipPath id="frame"><rect x="1" y="1" width="998" height="308" rx="18"/></clipPath>
-    <clipPath id="typing"><rect x="0" y="0" width="288" height="28"><animate attributeName="width" values="0;288;288;0;0" keyTimes="0;.32;.79;.94;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".027"/></pattern>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="1000" height="310" fill="url(#bg)"/>
-    <rect width="1000" height="310" fill="url(#grid)"/>
-    <path d="M-60 282 Q 205 205 500 270 T1060 255" fill="none" stroke="#c5c8cc" stroke-opacity=".16" stroke-width="1.1">
-      <animate attributeName="d" values="M-60 282 Q205 205 500 270 T1060 255;M-60 254 Q205 290 500 245 T1060 280;M-60 282 Q205 205 500 270 T1060 255" dur="12s" repeatCount="indefinite"/>
-    </path>
-    <path d="M-60 295 Q205 248 500 291 T1060 273" fill="none" stroke="#fff" stroke-opacity=".07"/>
-    <text x="500" y="82" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" letter-spacing="6" fill="#a1a1aa">CUSTOM BUILD</text>
-    <text x="500" y="158" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="url(#metal)">TheGenshiro</text>
-    <g clip-path="url(#word)">
-      <rect x="-180" y="60" width="160" height="120" fill="url(#shine)" transform="skewX(-18)">
-        <animate attributeName="x" values="-180;200;920;1120;1120" keyTimes="0;.15;.51;.64;1" dur="7s" repeatCount="indefinite"/>
-      </rect>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">TheGenshiro — Motion Identity</title>
+<desc id="desc">A ten-second monochrome motion identity: metallic forms assemble, typography reveals, a light sweeps across the wordmark, and the sequence loops.</desc>
+<defs>
+  <clipPath id="frame"><rect x="1" y="1" width="1198" height="418" rx="23"/></clipPath>
+  <radialGradient id="stage" cx=".5" cy=".47" r=".68">
+    <stop stop-color="#292b30"/><stop offset=".44" stop-color="#131417"/><stop offset="1" stop-color="#08090b"/>
+  </radialGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2=".83" y2="1">
+    <stop stop-color="#f9fafb"/><stop offset=".19" stop-color="#9da2aa"/><stop offset=".38" stop-color="#41464e"/><stop offset=".53" stop-color="#e1e4e8"/><stop offset=".68" stop-color="#70757e"/><stop offset=".88" stop-color="#22252b"/><stop offset="1" stop-color="#a8adb6"/>
+  </linearGradient>
+  <linearGradient id="facet" x1="1" y1="0" x2="0" y2="1">
+    <stop stop-color="#f8f9fa"/><stop offset=".22" stop-color="#a6aab0"/><stop offset=".5" stop-color="#30343a"/><stop offset=".82" stop-color="#555a62"/><stop offset="1" stop-color="#101216"/>
+  </linearGradient>
+  <linearGradient id="wordmetal" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#ffffff"/><stop offset=".45" stop-color="#e8eaed"/><stop offset="1" stop-color="#999da5"/>
+  </linearGradient>
+  <linearGradient id="beam">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".43" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".57" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="halo"><stop stop-color="#d9dee8" stop-opacity=".17"/><stop offset="1" stop-color="#b9c0ce" stop-opacity="0"/></radialGradient>
+  <linearGradient id="line"><stop stop-color="#a7adb7" stop-opacity="0"/><stop offset=".5" stop-color="#e5e7eb" stop-opacity=".7"/><stop offset="1" stop-color="#a7adb7" stop-opacity="0"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+  <clipPath id="letters"><text x="600" y="227" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="104" font-weight="700" letter-spacing="-5">TheGenshiro</text></clipPath>
+  <clipPath id="reveal"><rect x="0" y="125" width="1200" height="132"><animate attributeName="width" values="0;0;1200;1200;1200" keyTimes="0;.30;.48;.94;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.16 1 .3 1;0 0 1 1;0 0 1 1"/></rect></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1200" height="420" fill="url(#stage)"/>
+  <ellipse cx="600" cy="207" rx="460" ry="190" fill="url(#halo)" opacity=".65">
+    <animate attributeName="opacity" values=".05;.75;.25;.48;.05" keyTimes="0;.20;.45;.74;1" dur="10s" repeatCount="indefinite"/>
+  </ellipse>
+  <!-- Slow, optically inspired concentric contour lines. -->
+  <g fill="none" stroke="#b9bec7" opacity=".12" transform="translate(600 210)">
+    <animateTransform attributeName="transform" type="translate" values="600 210;600 210" dur="10s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values=".6;1.06;1.36;1.65" keyTimes="0;.25;.6;1" dur="10s" repeatCount="indefinite"/>
+      <ellipse rx="240" ry="132" transform="rotate(-20)"/>
+      <ellipse rx="258" ry="142" transform="rotate(-20)"/>
+      <ellipse rx="278" ry="153" transform="rotate(-20)"/>
+      <ellipse rx="302" ry="165" transform="rotate(-20)"/>
+      <animate attributeName="opacity" values="0;.6;.22;0;0" keyTimes="0;.23;.42;.72;1" dur="10s" repeatCount="indefinite"/>
     </g>
-    <path d="M450 180H550" stroke="#a1a1aa" stroke-opacity=".55"/>
-    <g transform="translate(356 200)">
-      <text x="0" y="18" font-family="monospace" font-size="14" letter-spacing="1" textLength="288" lengthAdjust="spacing" fill="#d4d4d8" clip-path="url(#typing)">B A I L E Y S  /  F O R K</text>
-    </g>
-    <text x="500" y="258" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="3" fill="#898d94">TYPESCRIPT  •  OPEN SOURCE</text>
   </g>
-  <rect x="1" y="1" width="998" height="308" rx="18" fill="none" stroke="#555961" stroke-opacity=".7"/>
+  <!-- 0–3.8s: two beveled metal forms assemble into an abstract G. -->
+  <g transform="translate(600 204)" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.27;.39;1" dur="10s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-38;5;0;20;20" keyTimes="0;.17;.24;.39;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines=".16 1 .3 1;.2 .8 .2 1;.4 0 1 1;0 0 1 1"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values=".42;1.06;1;1.5;1.5" keyTimes="0;.18;.25;.39;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines=".16 1 .3 1;.2 .8 .2 1;.4 0 1 1;0 0 1 1"/>
+        <ellipse cx="0" cy="111" rx="100" ry="10" fill="#000" opacity=".8" filter="url(#blur)"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="-130 -24;0 0;0 0" keyTimes="0;.18;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines=".16 1 .3 1;0 0 1 1"/>
+          <path d="M68 -64 A94 94 0 1 0 -3 94 L-3 59 A59 59 0 1 1 42 -42 Z" fill="url(#chrome)" stroke="#e6e8ec" stroke-opacity=".45" stroke-width=".9"/>
+          <path d="M68 -64 A94 94 0 0 0 -78 -52" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>
+          <path d="M-3 94 A94 94 0 0 1 -86 40" fill="none" stroke="#101216" stroke-width="2"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="130 24;0 0;0 0" keyTimes="0;.19;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines=".16 1 .3 1;0 0 1 1"/>
+          <path d="M6 -13 H94 V4 A94 94 0 0 1 4 94 V59 A59 59 0 0 0 55 20 H-19 Z" fill="url(#facet)" stroke="#d6d9df" stroke-opacity=".5" stroke-width=".9"/>
+          <path d="M6 -13 H94 L73 0 H-3 Z" fill="#e4e7eb" opacity=".67"/>
+          <path d="M94 4 A94 94 0 0 1 4 94" fill="none" stroke="#fff" stroke-opacity=".43" stroke-width="1.4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <!-- 2.8–4.8s: light draws the transition into the title. -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.27;.36;.49;1" dur="10s" repeatCount="indefinite"/>
+    <path d="M110 210 H1090" stroke="url(#line)" stroke-width="1.4" stroke-dasharray="980" stroke-dashoffset="980">
+      <animate attributeName="stroke-dashoffset" values="980;980;0;0" keyTimes="0;.27;.43;1" dur="10s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- 3.2–9.2s: kinetic type, polished product-launch hero. -->
+  <g opacity="1">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.30;.47;.89;.98;1" dur="10s" repeatCount="indefinite"/>
+    <text x="600" y="111" text-anchor="middle" fill="#a5a9b1" font-family="-apple-system,Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="500" letter-spacing="6">THE CUSTOM BUILD
+      <animate attributeName="y" values="124;124;111;111" keyTimes="0;.33;.49;1" dur="10s" repeatCount="indefinite"/>
+    </text>
+    <g clip-path="url(#reveal)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 26;0 26;0 0;0 0;0 -10" keyTimes="0;.31;.49;.89;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.16 1 .3 1;0 0 1 1;.4 0 1 1"/>
+        <text x="600" y="227" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="104" font-weight="700" letter-spacing="-5" fill="url(#wordmetal)">TheGenshiro</text>
+        <g clip-path="url(#letters)">
+          <rect x="-260" y="111" width="220" height="150" fill="url(#beam)" transform="skewX(-19)">
+            <animate attributeName="x" values="-260;-260;1500;1500" keyTimes="0;.51;.72;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.35 0 .3 1;0 0 1 1"/>
+          </rect>
+        </g>
+      </g>
+    </g>
+    <path d="M410 263 H790" stroke="url(#line)" stroke-width="1" stroke-dasharray="380" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" values="380;380;0;0" keyTimes="0;.43;.58;1" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <g opacity="1">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.43;.61;1" dur="10s" repeatCount="indefinite"/>
+      <text x="600" y="306" text-anchor="middle" font-family="-apple-system,Helvetica Neue,Arial,sans-serif" font-size="21" font-weight="400" letter-spacing="1" fill="#c7cbd2">Less noise. More character.
+        <animate attributeName="y" values="320;320;306;306" keyTimes="0;.43;.61;1" dur="10s" repeatCount="indefinite"/>
+      </text>
+    </g>
+  </g>
+  <!-- Permanent discreet edition label. -->
+  <g font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="2.2" fill="#787d86">
+    <text x="35" y="387">THEGENSHIRO / IDENTITY</text>
+    <text x="1165" y="387" text-anchor="end">BAILEYS FORK / OPEN SOURCE</text>
+  </g>
+  <rect x="35" y="29" width="25" height="2" rx="1" fill="#b7bdc5"/>
+  <circle cx="1162" cy="30" r="3" fill="#a0a5ad"/>
+</g>
+<rect x="1" y="1" width="1198" height="418" rx="23" fill="none" stroke="#454951" stroke-opacity=".8"/>
 </svg>
