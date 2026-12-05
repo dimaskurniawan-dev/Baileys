@@ -1,7 +1,14 @@
-<h1 align='center'><img alt="Baileys logo" src="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/logo.png" height="75"/></h1>
+<h1 align='center'><img alt="Baileys logo" src="Media/logo.png" height="75"/><br/>Baileys — TheGenshiro's Fork</h1>
 
-<div align='center'>Baileys is a WebSockets-based TypeScript library for interacting with the WhatsApp Web API.</div>
+<div align='center'>
 
+A custom fork of <b>Baileys</b> — a WebSockets-based TypeScript library for interacting with the WhatsApp Web API — maintained by <b><a href="https://github.com/TheGenshiro">TheGenshiro</a></b>.
+
+</div>
+
+> [!NOTE]
+> This repository is a personal/custom build of Baileys v7.0.0 based on the upstream [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys) project.
+> It includes custom addons (see `src/Custom/`). All credits for the original library go to the upstream maintainers.
 
 > [!CAUTION]
 > NOTICE OF BREAKING CHANGE.
@@ -10,19 +17,18 @@
 >
 > Please check out https://whiskey.so/migrate-latest for more information.
 
-# Important Note
-This is a temporary README.md, the new guide is in development and will this file will be replaced with .github/README.md (already a default on GitHub).
+# Upstream Guide
 
-New guide link: https://baileys.wiki
+The official documentation from the upstream project is available at: https://baileys.wiki
 
 # Get Support
 
-If you'd like business to enterprise-level support from Rajeh, the current maintainer of Baileys, you can book a video chat. Book a 1 hour time slot by contacting him on Discord or pre-ordering [here](https://purpshell.dev/book). The earlier you pre-order the better, as his time slots usually fill up very quickly. He offers immense value per hour and will answer all your questions before the time runs out.
+This is a personal fork maintained by TheGenshiro. If you need support for the upstream library, refer to the official Baileys community resources (Discord link below). For issues specific to this fork's custom addons, please open an issue in this repository.
 
-If you are a business, we encourage you to contribute back to the high development costs of the project and to feed the maintainers who dump tens of hours a week on this. You can do so by booking meetings or sponsoring below. All support, even in bona fide / contribution hours, is welcome by businesses of all sizes. This is not condoning or endorsing businesses to use the library. See the Disclaimer below.
+If you are a business, we encourage you to contribute back to the high development costs of the upstream project by booking meetings or sponsoring the maintainers. This is not condoning or endorsing businesses to use the library. See the Disclaimer below.
 
 # Sponsor
-If you'd like to financially support this project, you can do so by supporting the current maintainer [here](https://purpshell.dev/sponsor).
+If you'd like to financially support the original/upstream project, you can do so by supporting the current maintainer [here](https://purpshell.dev/sponsor).
 
 # Disclaimer
 This project is not affiliated, associated, authorized, endorsed by, or in any way officially connected with WhatsApp or any of its subsidiaries or its affiliates.
@@ -54,14 +60,14 @@ To run the example script, download or clone the repo and then type the followin
 
 ## Install
 
-Use the stable version:
+Install this fork directly from GitHub:
 ```
-yarn add @whiskeysockets/baileys
+yarn add github:TheGenshiro/Baileys
 ```
 
-Use the edge version (no guarantee of stability, but latest fixes + features)
+Or via npm:
 ```
-yarn add github:WhiskeySockets/Baileys
+npm install github:TheGenshiro/Baileys
 ```
 
 Then import your code using:
@@ -599,7 +605,7 @@ await sock.sendMessage(
 await sock.sendMessage(
     jid,
     {
-        text: 'Hi, this was sent using https://github.com/whiskeysockets/baileys'
+        text: 'Hi, this was sent using https://github.com/TheGenshiro/Baileys'
     }
 )
 ```
@@ -1288,7 +1294,8 @@ sock.ws.on('CB:edge_routing,id:abcd,routing_info', (node: BinaryNode) => { })
 ```
 
 # License
-Copyright (c) 2026 Rajeh Taher/WhiskeySockets
+Copyright (c) 2026 TheGenshiro
+Upstream copyright (c) the original Baileys authors (Rajeh Taher/WhiskeySockets)
 
 Licensed under the MIT License:
 Permission is hereby granted, free of charge, to any person obtaining a copy
