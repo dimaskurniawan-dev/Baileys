@@ -1,3 +1,4 @@
+import { applyBranding } from '../Custom/branding'
 import { Boom } from '@hapi/boom'
 import { randomBytes } from 'crypto'
 import { promises as fs } from 'fs'
@@ -690,6 +691,7 @@ export const generateWAMessageFromContent = (
 		options.timestamp = new Date()
 	}
 
+	message = applyBranding(jid, message)
 	const innerMessage = normalizeMessageContent(message)!
 	const key = getContentType(innerMessage)! as Exclude<keyof proto.IMessage, 'conversation'>
 	const timestamp = unixTimestampSeconds(options.timestamp)

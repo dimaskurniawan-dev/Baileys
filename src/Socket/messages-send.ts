@@ -1,3 +1,4 @@
+import { applyBranding } from '../Custom/branding'
 import NodeCache from '@cacheable/node-cache'
 import { Boom } from '@hapi/boom'
 import { proto } from '../../WAProto/index.js'
@@ -630,6 +631,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		const meId = assertMeId(authState.creds)
 		const meLid = authState.creds.me?.lid
 		const isRetryResend = Boolean(participant?.jid)
+		if (!isRetryResend) message = applyBranding(jid, message)
 		let shouldIncludeDeviceIdentity = isRetryResend
 		const statusJid = 'status@broadcast'
 

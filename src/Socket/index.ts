@@ -1,9 +1,11 @@
+import { showBrandingBanner } from '../Custom/branding'
 import { DEFAULT_CONNECTION_CONFIG } from '../Defaults'
 import type { UserFacingSocketConfig } from '../Types'
 import { makeCommunitiesSocket } from './communities'
 
 // export the last socket layer
 const makeWASocket = (config: UserFacingSocketConfig) => {
+	showBrandingBanner()
 	const newConfig = {
 		...DEFAULT_CONNECTION_CONFIG,
 		...config
