@@ -1421,6 +1421,11 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 					additionalAttributes,
 					statusJidList: options.statusJidList,
 					additionalNodes
+				}).catch((error: unknown) => {
+					if (error instanceof Boom && error.output.statusCode === 408) {
+						logger.warn({ statusCode: 408 }, 'sendMessage timed out; delivery unconfirmed')
+					}
+					throw error
 				})
 				if (config.emitOwnEvents) {
 					process.nextTick(async () => {
