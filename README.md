@@ -29,3 +29,9 @@ await sock.sendButtons(jid, {
 ```
 
 For endpoint-driven flows set `flowAction: 'data_exchange'` and omit `screen` and `data`. For navigation use the actual first-screen ID and optionally `data`.
+
+## Slim Edition — runtime branch
+
+Prebuilt runtime distribution from master commit `3c09f61e6462b19ef6a075ce59b370b0ba9ea562`. Install using the dependency `"baileys": "github:dimaskurniawan-dev/Baileys#runtime"`. This branch contains compiled JavaScript, type declarations, WAProto, and the existing runtime and peer dependencies. Development dependencies, build scripts and Git install lifecycle hooks are deliberately excluded. Node.js 20+ is required. Native runtime dependencies can still execute their own installation scripts.
+
+For development and rebuilding, use the [master branch](https://github.com/dimaskurniawan-dev/Baileys/tree/master). Runtime releases must be refreshed from verified compiled output after source changes. Existing branding and custom addons are retained. This branch uses pre-existing compiled output, not a new full TypeScript build.
