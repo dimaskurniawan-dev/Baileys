@@ -29,3 +29,19 @@ await sock.sendButtons(jid, {
 ```
 
 For endpoint-driven flows set `flowAction: 'data_exchange'` and omit `screen` and `data`. For navigation use the actual first-screen ID and optionally `data`.
+
+## Handling send timeouts safely
+
+A 408 from `sendRawMessage` means the socket write did not finish within its configured deadline. It does not confirm whether a recipient received a message. This release logs 408 errors from the high-level `sendMessage` API without including message content, recipient IDs or tokens, and preserves the original rejection. Raw relay deadlines and retry behavior are unchanged.
+
+Catch normal send failures in your application instead of terminating the process or automatically resending:
+
+```js
+try {
+  await sock.sendMessage(selfJid, { text: 'Connection check' })
+} catch (err) {
+  console.error('Send failed:', err.output?.statusCode ?? 'unknown')
+}
+```
+
+For diagnosis, enable the existing logger at `warn` level, test a single ordinary message in your own chat, and keep the connection-open handler free of automatic message sends. Do not clear authentication state just because a send timed out. A timeout is not a delivery receipt, and this patch does not promise delivery or prevent network/server failures.
