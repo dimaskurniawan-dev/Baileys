@@ -4,7 +4,18 @@ import type { BinaryNode } from '../WABinary'
 import type { MiscMessageGenerationOptions, WAMediaUpload, WAMediaUploadFunction, WAMessageKey } from '../Types'
 import { generateMessageIDV2, generateWAMessageFromContent, prepareWAMessageMedia } from '../Utils'
 
+export interface FlowButtonInput {
+	type: 'flow' | 'galaxy_message'
+	displayText: string
+	flowId: string
+	flowToken: string
+	flowAction?: 'navigate' | 'data_exchange'
+	screen?: string
+	data?: Record<string, unknown>
+}
+
 export type NativeButtonInput =
+	| FlowButtonInput
 	| {
 			type?: 'reply'
 			displayText: string
@@ -278,6 +289,43 @@ export function patchSoundStickerProto() {
 
 function mapNativeButtons(buttons: NativeButtonInput[]) {
 	return buttons.map(btn => {
+		if (btn.type === 'flow' || btn.type === 'galaxy_message') {
+			if (typeof btn.flowId !== 'string' || !/^\d+$/.test(btn.flowId)) {
+				throw new Error('Flow button requires a numeric flowId string')
+			}
+			if (typeof btn.flowToken !== 'string' || !btn.flowToken.trim()) {
+				throw new Error('Flow button requires a non-empty flowToken')
+			}
+			if (typeof btn.displayText !== 'string' || !btn.displayText.trim()) {
+				throw new Error('Flow button requires displayText')
+			}
+			const action = btn.flowAction ?? 'navigate'
+			if (action !== 'navigate' && action !== 'data_exchange') {
+				throw new Error('Invalid flowAction')
+			}
+			if (action === 'navigate' && (typeof btn.screen !== 'string' || !btn.screen.trim())) {
+				throw new Error('Flow navigate requires a screen ID')
+			}
+			if (action === 'data_exchange' && (btn.screen !== undefined || btn.data !== undefined)) {
+				throw new Error('Flow data_exchange does not accept initial screen or data')
+			}
+			return {
+				name: 'galaxy_message',
+				buttonParamsJson: JSON.stringify({
+					flow_message_version: '3',
+					flow_id: btn.flowId,
+					flow_token: btn.flowToken,
+					flow_cta: btn.displayText,
+					flow_action: action,
+					...(action === 'navigate' ? {
+						flow_action_payload: {
+							screen: btn.screen,
+							...(btn.data !== undefined ? { data: btn.data } : {})
+						}
+					} : {})
+				})
+			}
+		}
 		if (btn.type === 'url') {
 			return {
 				name: 'cta_url',
