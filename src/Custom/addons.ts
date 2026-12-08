@@ -4,15 +4,14 @@ import type { BinaryNode } from '../WABinary'
 import type { MiscMessageGenerationOptions, WAMediaUpload, WAMediaUploadFunction, WAMessageKey } from '../Types'
 import { generateMessageIDV2, generateWAMessageFromContent, prepareWAMessageMedia } from '../Utils'
 
-export interface FlowButtonInput {
-	type: 'flow' | 'galaxy_message'
+export type FlowButtonInput = {
 	displayText: string
 	flowId: string
 	flowToken: string
 	flowAction?: 'navigate' | 'data_exchange'
 	screen?: string
 	data?: Record<string, unknown>
-}
+} & ({ type: 'flow' } | { type: 'galaxy_message' })
 
 export type NativeButtonInput =
 	| FlowButtonInput

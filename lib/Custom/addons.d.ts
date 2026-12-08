@@ -1,15 +1,14 @@
 import { proto } from '../../WAProto/index.js';
 import type { BinaryNode } from '../WABinary/index.js';
 import type { MiscMessageGenerationOptions, WAMediaUpload, WAMediaUploadFunction, WAMessageKey } from '../Types/index.js';
-export interface FlowButtonInput {
-    type: 'flow' | 'galaxy_message';
+export type FlowButtonInput = {
     displayText: string;
     flowId: string;
     flowToken: string;
     flowAction?: 'navigate' | 'data_exchange';
     screen?: string;
     data?: Record<string, unknown>;
-}
+} & ({ type: 'flow' } | { type: 'galaxy_message' });
 export type NativeButtonInput = FlowButtonInput | {
     type?: 'reply';
     displayText: string;
