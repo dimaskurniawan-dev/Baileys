@@ -35,3 +35,19 @@ For endpoint-driven flows set `flowAction: 'data_exchange'` and omit `screen` an
 Prebuilt runtime distribution from master commit `3c09f61e6462b19ef6a075ce59b370b0ba9ea562`. Install using the dependency `"baileys": "github:dimaskurniawan-dev/Baileys#runtime"`. This branch contains compiled JavaScript, type declarations, WAProto, and the existing runtime and peer dependencies. Development dependencies, build scripts and Git install lifecycle hooks are deliberately excluded. Node.js 20+ is required. Native runtime dependencies can still execute their own installation scripts.
 
 For development and rebuilding, use the [master branch](https://github.com/dimaskurniawan-dev/Baileys/tree/master). Runtime releases must be refreshed from verified compiled output after source changes. Existing branding and custom addons are retained. This branch uses pre-existing compiled output, not a new full TypeScript build.
+
+## Handling send timeouts safely
+
+A 408 from `sendRawMessage` means the socket write did not finish within its configured deadline. It does not confirm whether a recipient received a message. This release logs 408 errors from the high-level `sendMessage` API without including message content, recipient IDs or tokens, and preserves the original rejection. Raw relay deadlines and retry behavior are unchanged.
+
+Catch normal send failures in your application instead of terminating the process or automatically resending:
+
+```js
+try {
+  await sock.sendMessage(selfJid, { text: 'Connection check' })
+} catch (err) {
+  console.error('Send failed:', err.output?.statusCode ?? 'unknown')
+}
+```
+
+For diagnosis, enable the existing logger at `warn` level, test a single ordinary message in your own chat, and keep the connection-open handler free of automatic message sends. Do not clear authentication state just because a send timed out. A timeout is not a delivery receipt, and this patch does not promise delivery or prevent network/server failures.
