@@ -103,6 +103,7 @@ export declare function createCustomHelpers({ getMeId, waUploadToServer, relayMe
     sendSoundSticker: (jid: string, sound: SoundStickerInput, options?: MiscMessageGenerationOptions) => Promise<import("../Types/index.js").WAMessage>;
     sendStickerReaction: (jid: string, targetKey: WAMessageKey, input: Buffer | StickerReactionInput, options?: MiscMessageGenerationOptions) => Promise<import("../Types/index.js").WAMessage>;
     sendInstant: (jid: string, input: InstantMediaInput, options?: MiscMessageGenerationOptions) => Promise<import("../Types/index.js").WAMessage>;
+    sendZap: (jid: string, input: InstantMediaInput, options?: MiscMessageGenerationOptions) => Promise<import("../Types/index.js").WAMessage>;
 };
 export {};
 //# sourceMappingURL=addons.d.ts.map
