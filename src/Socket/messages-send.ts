@@ -1200,9 +1200,9 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		} else if (message.stickerMessage) {
 			return 'sticker'
 		} else if ((message as any).instantImageMessage) {
-			return 'image'
+			return 'instant_image'
 		} else if ((message as any).instantVideoMessage) {
-			return 'video'
+			return 'instant_video'
 		} else if (message.associatedChildMessage?.message) {
 			return getMediaType(message.associatedChildMessage.message)
 		} else if ((message as any).audioStickerMessage?.message) {

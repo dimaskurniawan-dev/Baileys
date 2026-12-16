@@ -129,6 +129,9 @@ export function patchSoundStickerProto() {
 	const AudioCls = proto.Message.AudioMessage as unknown as Record<string, any>
 	const ImageCls = proto.Message.ImageMessage as unknown as Record<string, any>
 	const VideoCls = proto.Message.VideoMessage as unknown as Record<string, any>
+	// Keep the legacy shim only for consumers using older generated bindings.
+	const nativeInstantImage = 'instantImageMessage' in MessageCls.prototype
+	const nativeInstantVideo = 'instantVideoMessage' in MessageCls.prototype
 
 	if (MessageCls && FutureProofCls) {
 		const origMsgCreate = MessageCls.create.bind(MessageCls)
@@ -141,10 +144,10 @@ export function patchSoundStickerProto() {
 			if (properties?.audioStickerMessage != null) {
 				msg.audioStickerMessage = FutureProofCls.create(properties.audioStickerMessage)
 			}
-			if (properties?.instantImageMessage != null && ImageCls) {
+			if (!nativeInstantImage && properties?.instantImageMessage != null && ImageCls) {
 				msg.instantImageMessage = ImageCls.create(properties.instantImageMessage)
 			}
-			if (properties?.instantVideoMessage != null && VideoCls) {
+			if (!nativeInstantVideo && properties?.instantVideoMessage != null && VideoCls) {
 				msg.instantVideoMessage = VideoCls.create(properties.instantVideoMessage)
 			}
 			return msg
@@ -155,10 +158,10 @@ export function patchSoundStickerProto() {
 			if (object?.audioStickerMessage != null) {
 				msg.audioStickerMessage = FutureProofCls.fromObject(object.audioStickerMessage)
 			}
-			if (object?.instantImageMessage != null && ImageCls) {
+			if (!nativeInstantImage && object?.instantImageMessage != null && ImageCls) {
 				msg.instantImageMessage = ImageCls.fromObject(object.instantImageMessage)
 			}
-			if (object?.instantVideoMessage != null && VideoCls) {
+			if (!nativeInstantVideo && object?.instantVideoMessage != null && VideoCls) {
 				msg.instantVideoMessage = VideoCls.fromObject(object.instantVideoMessage)
 			}
 			return msg
@@ -171,11 +174,11 @@ export function patchSoundStickerProto() {
 				// Field 134: (134 << 3) | 2 = 1074
 				FutureProofCls.encode(message.audioStickerMessage, w.uint32(1074).fork()).ldelim()
 			}
-			if (message?.instantImageMessage != null && ImageCls) {
+			if (!nativeInstantImage && message?.instantImageMessage != null && ImageCls) {
 				// Field 135: (135 << 3) | 2 = 1082
 				ImageCls.encode(message.instantImageMessage, w.uint32(1082).fork()).ldelim()
 			}
-			if (message?.instantVideoMessage != null && VideoCls) {
+			if (!nativeInstantVideo && message?.instantVideoMessage != null && VideoCls) {
 				// Field 140: (140 << 3) | 2 = 1122
 				VideoCls.encode(message.instantVideoMessage, w.uint32(1122).fork()).ldelim()
 			}
@@ -202,12 +205,12 @@ export function patchSoundStickerProto() {
 								scan,
 								scan.uint32()
 							)
-						} else if (fieldNo === 135 && wireType === 2 && ImageCls) {
+						} else if (fieldNo === 135 && wireType === 2 && !nativeInstantImage && ImageCls) {
 							;(decoded as Record<string, any>).instantImageMessage = ImageCls.decode(
 								scan,
 								scan.uint32()
 							)
-						} else if (fieldNo === 140 && wireType === 2 && VideoCls) {
+						} else if (fieldNo === 140 && wireType === 2 && !nativeInstantVideo && VideoCls) {
 							;(decoded as Record<string, any>).instantVideoMessage = VideoCls.decode(
 								scan,
 								scan.uint32()
@@ -647,6 +650,9 @@ export function createCustomHelpers({ getMeId, waUploadToServer, relayMessage }:
 		input: InstantMediaInput,
 		options: MiscMessageGenerationOptions = {}
 	) => {
+		if (Boolean(input.image) === Boolean(input.video)) {
+			throw new Error('Provide exactly one image or video for sendInstant/sendZap')
+		}
 		const userJid = getMeId()
 		const upload = { upload: waUploadToServer }
 
@@ -685,6 +691,7 @@ export function createCustomHelpers({ getMeId, waUploadToServer, relayMessage }:
 		sendCarousel,
 		sendSoundSticker,
 		sendStickerReaction,
-		sendInstant
+		sendInstant,
+		sendZap: sendInstant
 	}
 }
